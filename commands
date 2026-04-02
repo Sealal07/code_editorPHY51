@@ -1,0 +1,17 @@
+docker-compose run frontend npx
+
+
+cd frontend
+npx create-vite . --template react
+pip install django django-rest-framework psycopg2-binary django-cors-headers
+django-admin startproject code_p
+python manage.py startapp core
+
+docker-compose up --build
+
+python manage.py makemigrations
+
+pip install python-dotenv
+
+
+npm install @monaco-editor/react lucide-react
