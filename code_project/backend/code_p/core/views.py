@@ -47,3 +47,14 @@ class SnippetViewSet(viewsets.ModelViewSet):
                     title=folder_name, is_folder=True, parent_folder=current_parent
                 )
                 current_parent = folder_snippet
+        
+        file_title = parts[-1]
+        ext = os.path.splitext(file_title)[1].lower().replace('.', '')
+        snippet = Snippet.objects.create(
+            title=file_title,
+            file=file_obj,
+            is_folder=False,
+            parent_folder=current_parent,
+            language=lang_map.get(ext, 'javascript')
+        )
+        return Response(self.get_serializer(snippet).data, status=status.HTTP_201_CREATED)
