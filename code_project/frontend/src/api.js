@@ -31,6 +31,31 @@ export const api = {
         const res = await fetch(API_URL, { method: 'POST', body: formData });
         if (!res.ok) throw new Error('ошибка при загрузке папки');
         return res;
+    },
+
+    saveFileContent: async (id, content) => {
+        const res = await fetch(`${API_URL}${id}/save_content/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({content})
+        });
+        if (!res.ok) throw new Error('ошибка при сохранении');
+        return res;
+    },
+    deleteItem: async (id) => {
+        const res = await fetch(`${API_URL}${id}/`, {method: 'DELETE'});
+        if (!res.ok) throw new Error('ошибка при удалении');
+        return res;
+    },
+    
+    moveItem: async (draggedId, targetFolderId) => {
+        const res = await fetch(`${API_URL}${draggedId}/move_file/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ parent_id: targetFolderId })
+        });
+        if (!res.ok) throw new Error('ошибка при перемещении');
+        return res;
     }
 }
 

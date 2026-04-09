@@ -76,9 +76,48 @@ function App() {
           fetchItems();      
         }catch (err) { console.error('Ошибка загрузки папки:', err);}
    };
-   const handleSave = () => {};
-   const handleDelete = () => {};
-   const handleMove = () => {};
+   const handleSave = async () => {
+      if (!selectedFile || selectedFile.is_folder) return;
+      try {
+        const response = await api.saveFileContent(selectedFile.id, code);
+        if (response.ok) {
+          setItems(prev => prev.map(item => 
+            item.id === selectedFile.id ? {...item, content: code} : item))
+        };
+      } catch (err) { console.error('Ошибка сохранения: ', err);}
+   };
+
+
+   const handleDelete = async (id) => {
+      if (!window.confirm('Удалить этот элемент?')) return;
+      try {
+          const res = await api.deleteItem(id);
+          if (res.ok){
+            setItems(prev => prev.filter(item => item.id !== id));
+            if (selectedFile?.id === id) setSelectedFile(null);
+          }
+
+      }catch (err) { console.error('Ошибка удаления: ', err);}
+
+   };
+   const handleMove = async (draggedId, targetFolderId) => {
+    try{
+      const res = await api.moveItem(draggedId,targetFolderId);
+      if (res.ok) fetchItems();
+    }catch (err) { console.error('Ошибка перемещения: ', err);}
+   };
+
+   useEffect(()=>{
+     const handleKeyDown = (e) => {
+      if (e.ctrlKey && e.key === 's' ){
+        e.preventDefault();
+        handleSave();
+      }
+     };
+     window.addEventListener('keydown', handleKeyDown);
+     return () => window.removeEventListener('keydown', handleKeyDown);
+
+   }, [selectedFile, code]);
 
    return (
       <div className='app-container'>

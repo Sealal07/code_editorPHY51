@@ -5,4 +5,4 @@ class SnippetSerializer(serializers.ModelSerializer):
     content = serializers.ReadOnlyField(source='get_content')
     class Meta:
         model = Snippet
-        fields = ['id', 'title', 'file', 'is_folder', 'language', 'content']
+        fields = ['id', 'title', 'file', 'is_folder', 'parent_folder', 'language', 'content']

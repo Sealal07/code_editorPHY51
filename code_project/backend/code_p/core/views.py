@@ -58,3 +58,19 @@ class SnippetViewSet(viewsets.ModelViewSet):
             language=lang_map.get(ext, 'javascript')
         )
         return Response(self.get_serializer(snippet).data, status=status.HTTP_201_CREATED)
+    
+    @action(detail=True, methods=['post'])
+    def save_content(self, request, pk=None):
+        snippet = self.get_object()
+        if snippet.is_folder: 
+            return Response(status=400)
+        content = request.data.get('content', '')
+        snippet.file.save(snippet.title, ContentFile(content.encode('utf-8')), save=True)
+        return Response({'status': 'saved'})
+    
+    @action(detail=True, methods=['post'])
+    def move_file(self, request, pk=None):
+        snippet = self.get_object()
+        snippet.parent_folder_id = request.data.get('parent_id')
+        snippet.save()
+        return Response({'status': 'moved'})
