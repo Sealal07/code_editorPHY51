@@ -2,6 +2,9 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
+    width: 100vw;
+    background-color: #1e1e1e;
+    color: #ccc;
 }
 
 .main-content{
@@ -10,10 +13,93 @@
     overflow: hidden;
 }
 .asidebar{
-    width: 250px;
+    width: 300px;
     border-right: 1px solid #333;
     overflow-y: auto;
+    background-color: #252525;
 }
 .editor-container{
-    width: 1000px;
+    flex: 1;
+    position: relative;
+}
+
+.no-file-selected{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.toolbar{
+    padding: 8px 15px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background-color: #252525;
+}
+
+.toolbar-btn{
+    background: transparent;
+    color: #ccc;
+    border:  1px solid #444;
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 2px; 
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+.save-btn{
+    background-color: #0e639c;
+    color: white;
+    border: none;
+    margin-left: auto;
+}
+
+.tree-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.tree-item:hover{
+    background-color: #2a2d2e;
+}
+.tree-item.selected{
+    background-color: #373737;
+}
+
+.tree-item-content{
+    display: flex;
+    align-items: center;
+    flex: 1;
+    overflow: hidden;
+}
+
+.tree-icon-folder{
+    margin: 0 6px;
+    min-width: 16px;
+}
+
+.tree-icon-file{
+    margin-left: 20px;
+    margin-right: 6px;
+    min-width: 16px;
+}
+
+.tree-text{
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+}
+.delete-icon{
+    opacity: 0.6;
+    color: #ff4d4f;
+    margin-left: 8px;
 }
